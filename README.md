@@ -26,4 +26,4 @@ To ensure consistency, maintainability, and smooth collaboration across Team_08,
 ---
 
 ##  Commit Messages
--   To be honest, just keep it short.
+-   To be honest, just keep it short
