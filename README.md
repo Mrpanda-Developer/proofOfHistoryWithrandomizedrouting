@@ -4,26 +4,30 @@ To ensure consistency, maintainability, and smooth collaboration across Team_01,
 
 ---
 
-##  Repository Structure
+## Repository Structure
+
 - Keep the repository clean and organized.
-- Place code in appropriate directories (`src/`, `tests/`, `docs/`, etc.).
-- Avoid committing generated or build files (use `.gitignore`).
+- Place code in appropriate directories (`src/main/java`, `srctest/java`, `docs/`, etc.).
 
 ---
 
-##  Branching Strategy
+## Branching Strategy
+
 - **Main branch**: always production-ready and passing tests.
 - **Develop branch**: staging area for features before merging into `main`.
 - **Feature branches**:  
-  - Use the naming convention:  
-    ```
+  - Use the naming convention:
+
+    ``` bash
     feature/<short-description>
     bugfix/<short-description>
     hotfix/<short-description>
     ```
+
   - Example: `feature/login-auth`, `bugfix/navbar-overlap`.
 
 ---
 
-##  Commit Messages
--   To be honest, just keep it short
+## Commit Messages
+
+- To be honest, just keep it short
