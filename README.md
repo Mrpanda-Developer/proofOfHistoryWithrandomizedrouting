@@ -1,4 +1,4 @@
-# Team_08 GitLab Coding & Collaboration Rules
+# Team_01 GitLab Coding & Collaboration Rules
 
 To ensure consistency, maintainability, and smooth collaboration across Team_08, we follow these rules when working with GitLab.
 
