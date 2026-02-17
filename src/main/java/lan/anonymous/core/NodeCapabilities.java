@@ -4,38 +4,44 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Simplified NodeCapabilities with only essential features
+ * for the anonymous network.
+ */
 public class NodeCapabilities implements Serializable {
     
     private static final long serialVersionUID = 1L;
-
+    
     // ============ BASIC CAPABILITIES ============
-    private boolean canActAsEntry;      // can act as entry node
-    private boolean canActAsMix;        // can mix and forward messages
-    private boolean canActAsExit;       // can deliver messages to recipients
-    private boolean canGeneratePoH;      // can create Proof of History records
-    private boolean hasStorage;          // can store messages
-
+    private boolean canActAsEntry;      // Can receive messages from clients
+    private boolean canActAsMix;        // Can mix and forward messages
+    private boolean canActAsExit;       // Can deliver messages to recipients
+    private boolean canGeneratePoH;      // Can create Proof of History records
+    private boolean hasStorage;          // Can store messages
+    
     // ============ TRANSPORT CAPABILITIES ============
-    private int minHops;                 // Min hops in route
-    private int maxHops;                 // Max hops in route
-    private int defaultHops;              // Default hops
-    private int minDelayMs;               // Min mix delay
-    private int maxDelayMs;               // Max mix delay
-    private int mixBatchSize;              // Packets to mix at once
-    private int maxConnections;            // Max simultaneous connections
+    private int minHops;                 // Minimum number of hops in route
+    private int maxHops;                 // Maximum number of hops in route
+    private int defaultHops;              // Default number of hops
+    private int minDelayMs;               // Minimum mix delay
+    private int maxDelayMs;               // Maximum mix delay
+    private int mixBatchSize;              // Number of packets to mix at once
+    private int maxConnections;            // Maximum concurrent connections
     private boolean supportsPadding;       // Adds padding to packets
-
+    
     // ============ CRYPTO CAPABILITIES ============
-    private List<String> supportedCiphers; //  "AES-256" or  "RSA-2048"
-    private List<String> supportedHashes;  //  TO:DO use "SHA-256"
-    private int currentLoad;               
-    private int reliability;                 
+    private List<String> supportedCiphers; // e.g., "AES-256", "RSA-2048"
+    private List<String> supportedHashes;  // e.g., "SHA-256"
+    private int currentLoad;                // Current load 0-100%
+    private int reliability;                 // Reliability 0-100%
     
     // ============ CONSTRUCTOR ============
     
+    /**
+     * Default constructor with basic capabilities
+     */
     public NodeCapabilities() {
-        // Basis defaults
+        // Basic defaults
         this.canActAsEntry = false;
         this.canActAsMix = false;
         this.canActAsExit = false;
@@ -66,6 +72,9 @@ public class NodeCapabilities implements Serializable {
     
     // ============ FACTORY METHODS ============
     
+    /**
+     * Creates capabilities for a full node (entry, mix, exit)
+     */
     public static NodeCapabilities createFullNode() {
         NodeCapabilities caps = new NodeCapabilities();
         caps.canActAsEntry = true;
@@ -83,6 +92,9 @@ public class NodeCapabilities implements Serializable {
         return caps;
     }
     
+    /**
+     * Creates capabilities for a mix node (only mixing)
+     */
     public static NodeCapabilities createMixNode() {
         NodeCapabilities caps = new NodeCapabilities();
         caps.canActAsEntry = false;
@@ -97,15 +109,18 @@ public class NodeCapabilities implements Serializable {
         return caps;
     }
     
+    /**
+     * Creates capabilities for a client node (no mixing)
+     */
     public static NodeCapabilities createClientNode() {
         NodeCapabilities caps = new NodeCapabilities();
         caps.canActAsEntry = false;
         caps.canActAsMix = false;
         caps.canActAsExit = false;
-        caps.canGeneratePoH = false; // Client trust other nodes to generate PoH
+        caps.canGeneratePoH = false; // Clients trust others for PoH
         caps.hasStorage = false;
-
-        caps.minHops = 1; // Minimum 1 hop
+        
+        caps.minHops = 3; // Must use at least 3 hops for anonymity
         caps.maxHops = 5;
         caps.maxConnections = 5;
         
@@ -167,14 +182,23 @@ public class NodeCapabilities implements Serializable {
     
     // ============ UTILITY METHODS ============
     
+    /**
+     * Checks if this node can handle a route with the given hop count
+     */
     public boolean canHandleRoute(int hopCount) {
         return hopCount >= minHops && hopCount <= maxHops;
     }
     
+    /**
+     * Checks if this node has capacity for more work
+     */
     public boolean hasCapacity() {
         return currentLoad < 90;
     }
     
+    /**
+     * Checks if this node supports a specific cipher
+     */
     public boolean supportsCipher(String cipher) {
         return supportedCiphers.contains(cipher);
     }
